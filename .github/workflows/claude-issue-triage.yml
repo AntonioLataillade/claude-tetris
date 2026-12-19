@@ -81,7 +81,10 @@ jobs:
                `gh issue comment ${{ github.event.issue.number }} --edit-last --create-if-none --body-file diagnostico.md`
                Esto edita tu comentario anterior si existe (issue editado) o crea uno nuevo.
 
-               Formato Markdown compatible con GitHub (GFM), sin HTML. Referencia archivos como
+               IMPORTANTE: todo lo que comentes debe estar en formato Markdown válido que GitHub
+               pueda interpretar y renderizar correctamente (GFM): encabezados con `#`, listas con
+               `-` o `1.`, código en línea con comillas invertidas y bloques de código con triple
+               comilla invertida indicando el lenguaje (```js). Sin HTML. Referencia archivos como
                `ruta/archivo.js:42`. Estructura exacta, en español:
 
                ## 🔍 Diagnóstico automático
