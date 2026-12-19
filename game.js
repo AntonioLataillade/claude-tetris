@@ -318,15 +318,23 @@ function applyTheme(isLight) {
     toggleIcon.textContent = '☾';
     toggleLabel.textContent = 'LIGHT';
   }
+  themeToggle.setAttribute('aria-pressed', String(isLight));
+  // Refresh canvases so the theme applies while paused / game over
+  if (board && current && next) {
+    draw();
+    drawNext();
+  }
 }
 
-const savedTheme = localStorage.getItem('tetris-theme');
+let savedTheme = null;
+try { savedTheme = localStorage.getItem('tetris-theme'); } catch (e) { /* storage blocked */ }
 applyTheme(savedTheme === 'light');
 
 themeToggle.addEventListener('click', () => {
   const isLight = !document.body.classList.contains('light-mode');
   applyTheme(isLight);
-  localStorage.setItem('tetris-theme', isLight ? 'light' : 'dark');
+  try { localStorage.setItem('tetris-theme', isLight ? 'light' : 'dark'); } catch (e) { /* storage blocked */ }
+  themeToggle.blur(); // keep Space from re-triggering the button
 });
 
 init();
